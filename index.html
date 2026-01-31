@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo para Litzy ❤️</title>
+
+<style>
+:root{
+  --red-dark:#7a0000;
+  --red-main:#b10000;
+  --red-soft:#ff6b6b;
+  --glass:rgba(255,255,255,.12);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Segoe UI', system-ui, sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=1200&q=80');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+.container{
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(12px);
+  border-radius:26px;
+  padding:50px 40px;
+  max-width:720px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 30px 60px rgba(0,0,0,.6);
+  animation:fadeIn 2s ease;
+}
+
+h1{
+  font-size:2.8em;
+  margin:0;
+  letter-spacing:1px;
+}
+
+.subtitle{
+  font-weight:300;
+  opacity:.9;
+  margin:12px 0 35px;
+}
+
+.letter{
+  font-size:1.15em;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+.letter strong{
+  color:#ffb3b3;
+  font-weight:600;
+}
+
+.signature{
+  margin-top:25px;
+  font-style:italic;
+  opacity:.9;
+}
+
+.heart-center{
+  font-size:3.2em;
+  margin-top:25px;
+  animation:beat 1.6s infinite;
+}
+
+.tap-hint{
+  margin-top:25px;
+  font-size:.95em;
+  opacity:.7;
+}
+
+/* Corazones flotantes */
+.floating{
+  position:fixed;
+  pointer-events:none;
+  animation:floatUp 3s ease forwards;
+}
+
+/* Te amo */
+.love-word{
+  position:fixed;
+  font-size:1.1em;
+  color:#ff9a9a;
+  opacity:0;
+  animation:fadeWord 2.5s ease forwards;
+}
+
+/* Animaciones */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1); opacity:1}
+  to{transform:translateY(-140px) scale(1.6); opacity:0}
+}
+
+@keyframes fadeWord{
+  0%{opacity:0; transform:translateY(10px)}
+  20%{opacity:1}
+  100%{opacity:0; transform:translateY(-30px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Litzy ❤️</h1>
+  <div class="subtitle">Este lugar existe solo para ti</div>
+
+  <div class="letter">
+    No sé en qué momento exacto mi vida empezó a pronunciar tu nombre en silencio,  
+    pero desde entonces todo tuvo sentido.<br><br>
+
+    <strong>Te amo de una forma que ni los códigos ni las palabras pueden explicar.</strong><br><br>
+
+    Te amo sin condiciones, sin prisa, sin posesión.  
+    Te amo con calma, con verdad, con el corazón abierto.<br><br>
+
+    Si algún día dudas, vuelve aquí.  
+    Este espacio es prueba de que alguien te eligió con el alma,
+    y lo haría una y mil veces más.
+  </div>
+
+  <div class="signature">— Isidro</div>
+
+  <div class="heart-center">❤️</div>
+
+  <div class="tap-hint">Toca la pantalla 🌷</div>
+</div>
+
+<script>
+const loves = [
+  "Te amo",
+  "Te amo mucho",
+  "Te amo con el alma",
+  "Te amo, Litzy ❤️",
+  "Te amo eternamente"
+];
+
+document.addEventListener('click', (e)=>{
+  // Corazón
+  const heart = document.createElement('div');
+  heart.className = 'floating';
+  heart.textContent = '❤️';
+  heart.style.left = e.clientX + 'px';
+  heart.style.top = e.clientY + 'px';
+  heart.style.fontSize = (18 + Math.random()*12) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+
+  // Te amo ocasional
+  if(Math.random() < 0.35){
+    const word = document.createElement('div');
+    word.className = 'love-word';
+    word.textContent = loves[Math.floor(Math.random()*loves.length)];
+    word.style.left = e.clientX + 'px';
+    word.style.top = (e.clientY - 25) + 'px';
+    document.body.appendChild(word);
+    setTimeout(()=>word.remove(),2500);
+  }
+});
+</script>
+
+</body>
+</html>
